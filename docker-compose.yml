@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    image: api-links:latest
+    container_name: api-links
+    restart: unless-stopped
+    env_file: .env          # credenciales fuera de la imagen
+    environment:
+      PORT: 3000
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads   # las imágenes sobreviven a redeploys
+
+volumes:
+  uploads:
